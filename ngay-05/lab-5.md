@@ -1,4 +1,4 @@
-# Lab 5 · Ai được xem, ở dạng nào, trong bao lâu · Nhóm …
+# Lab 5 · Ai được xem, ở dạng nào, trong bao lâu · Nhóm abcd
 
 > Điền trong giờ. Mỗi ô "…" phải được thay bằng nội dung thật trước khi chạy `python3 -m labkit`.
 > Ghi đúng kết quả máy in ra; không chạy lại cho tới khi đẹp.
@@ -56,14 +56,14 @@ Kết quả riêng sáu loại bắt buộc trên dev: 59 đúng, 0 báo nhầm,
 
 | Việc | Tổng số dòng (từ `kiem_luu_giu.py`) |
 |---|---:|
-| XOA | … |
-| AN_DANH | … |
-| LUU_TRU_LANH | … |
-| GIỮ PHÁP LÝ | … |
+| XOA | 222.868.000 |
+| AN_DANH | 2.860.000 |
+| LUU_TRU_LANH | 0 |
+| GIỮ PHÁP LÝ | 1.989.000 |
 
-- Ba tập có sàn luật vận tải (`chuyen_di`, `du_lieu_gsht`, `hinh_anh_lai_xe`): văn bản, điều, số tháng tối thiểu; và vì sao `diem_gps_tho` không theo sàn GSHT: …
-- Tập dữ liệu nhóm chưa chắc căn cứ pháp lý, và câu hỏi gửi Pháp chế: …
-- Vì sao dữ liệu đang giữ pháp lý không được xóa dù đã hết hạn, và ai được gỡ lệnh giữ: …
-- Ai ký lệnh xóa, và bằng chứng xóa lưu ở đâu: …
+- **Sàn lưu giữ vận tải.** Dữ liệu hợp đồng điện tử trong `chuyen_di` có sàn 36 tháng theo điểm c khoản 2 Điều 18 [Nghị định 158/2024/NĐ-CP](https://congbao.chinhphu.vn/tai-ve-van-ban-so-158-2024-nd-cp-43540-53503?format=pdf#page=26). Khoản 5 Điều 11 [Thông tư 71/2024/TT-BCA](https://congbao.chinhphu.vn/tai-ve-van-ban-so-71-2024-tt-bca-43215-52808?format=pdf#page=6) quy định 12 tháng cho `du_lieu_gsht` và 3 tháng cho `hinh_anh_lai_xe`. `diem_gps_tho` đến từ ứng dụng, ngoài phạm vi nguồn thiết bị GSHT của điều này.
+- **Câu hỏi cho Pháp chế.** Với ảnh CCCD dùng để duyệt hồ sơ tài xế, CaseCo có nghĩa vụ giữ ảnh gốc sau khi xác minh hay có thể chỉ giữ kết quả xác minh? Nếu phải giữ ảnh, thời hạn là bao lâu và tính từ mốc nào? Câu hỏi đang ở dạng đề xuất, chưa gửi.
+- **Giữ pháp lý.** Dữ liệu chịu lệnh giữ còn hiệu lực phải được bảo toàn làm chứng cứ, kể cả sau hạn thường lệ. Theo quy trình đề xuất, Trưởng ban Pháp chế đặt hoặc gỡ lệnh bằng văn bản và ghi ngày hiệu lực vào sổ giữ pháp lý. Khi lệnh hết hiệu lực, đánh giá lại theo lịch.
+- **Lệnh và bằng chứng xóa.** Owner nghiệp vụ ký lệnh theo từng tập sau khi kiểm tra lệnh giữ. Data Engineering thực hiện và lưu biên bản tại kho kiểm toán hạn chế quyền. Biên bản ghi mã lệnh, phạm vi, thời điểm, người duyệt, người chạy và kết quả, tránh ghi lại nội dung dữ liệu đã xóa.
 
-**Kết luận:** …
+**Kết luận.** Lần mô phỏng ngày 03/12/2026 xác định 1.989.000 dòng hết hạn vẫn cần giữ làm chứng cứ. Kết quả này dùng để kiểm tra lịch. Trước khi áp dụng ngoài mô phỏng, cần xác nhận phạm vi nghĩa vụ và thời hạn đề xuất với Pháp chế.

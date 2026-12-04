@@ -1,11 +1,11 @@
 tap_du_lieu,thoi_han_thang,tinh_tu,can_cu,khi_het_han,owner,ghi_chu
-anh_cccd_tai_xe,,cuoi_nam_tao,,,,
-anh_khuon_mat_tai_xe,,cuoi_nam_tao,,,,
-chat_ho_tro,,cuoi_nam_tao,,,,
-chung_tu_thanh_toan,,cuoi_nam_tao,,,,
-chuyen_di,,cuoi_nam_tao,,,,
-diem_gps_tho,,cuoi_nam_tao,,,,
-du_lieu_gsht,,cuoi_nam_tao,,,,
-ghi_am_tong_dai,,cuoi_nam_tao,,,,
-hinh_anh_lai_xe,,cuoi_nam_tao,,,,
-log_dang_nhap,,cuoi_nam_tao,,,,
+anh_cccd_tai_xe,12,cuoi_nam_tao,Đề xuất nội bộ để đối chiếu hồ sơ tài xế,XOA,Trưởng khối Vận hành,Hỏi Pháp chế có cần giữ ảnh gốc sau xác minh hay chỉ lưu kết quả
+anh_khuon_mat_tai_xe,6,cuoi_nam_tao,Đề xuất nội bộ để xử lý khiếu nại xác minh danh tính,XOA,Trưởng khối Vận hành,Hỏi Pháp chế về điều kiện giữ ảnh dùng để xác thực sinh trắc học
+chat_ho_tro,24,cuoi_nam_tao,Đề xuất nội bộ để tra cứu khiếu nại và đo chất lượng hỗ trợ,AN_DANH,Trưởng khối Vận hành,Hỏi Pháp chế về các loại tranh chấp cần giữ nguyên văn lâu hơn
+chung_tu_thanh_toan,120,cuoi_nam_tao,NĐ 174/2016/NĐ-CP Điều 13 cho chứng từ dùng trực tiếp ghi sổ,XOA,Trưởng khối Tài chính,Giả định đây là chứng từ dùng trực tiếp ghi sổ và kỳ kế toán kết thúc 31/12
+chuyen_di,36,cuoi_nam_tao,NĐ 158/2024/NĐ-CP điểm c khoản 2 Điều 18 về dữ liệu hợp đồng vận tải điện tử,AN_DANH,Trưởng khối Vận hành,Giữ toàn bộ nội dung hợp đồng trong hạn và chỉ giữ số liệu thống kê sau hạn
+diem_gps_tho,3,cuoi_nam_tao,Đề xuất nội bộ để xử lý sai lệch điểm đón trả,XOA,Trưởng khối Vận hành,Hỏi Pháp chế có cần giữ một phần tọa độ cho tranh chấp đang mở
+du_lieu_gsht,12,cuoi_nam_tao,TT 71/2024/TT-BCA khoản 5 Điều 11 về dữ liệu thiết bị giám sát hành trình,XOA,Trưởng khối Vận hành,Áp dụng cho nguồn thiết bị GSHT của xe thuộc phạm vi điều khoản
+ghi_am_tong_dai,6,cuoi_nam_tao,Đề xuất nội bộ để kiểm tra chất lượng cuộc gọi và tra cứu khiếu nại,XOA,Trưởng khối Vận hành,Hỏi Pháp chế về thời hạn theo mục đích ghi âm đã thông báo
+hinh_anh_lai_xe,3,cuoi_nam_tao,TT 71/2024/TT-BCA khoản 5 Điều 11 về ảnh từ thiết bị ghi nhận hình ảnh người lái xe,XOA,Trưởng khối Vận hành,Áp dụng cho thiết bị trên xe thuộc phạm vi điều khoản
+log_dang_nhap,12,cuoi_nam_tao,NĐ 53/2022/NĐ-CP khoản 3 Điều 27 về nhật ký phục vụ điều tra vi phạm an ninh mạng,XOA,Giám đốc Công nghệ,Đề xuất chức danh owner dịch vụ và hỏi Pháp chế về phạm vi áp dụng đối với log đăng nhập

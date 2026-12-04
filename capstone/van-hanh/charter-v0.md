@@ -1,4 +1,4 @@
-# Charter quản trị dữ liệu CaseCo · v0 · Nhóm …
+# Charter quản trị dữ liệu CaseCo · v0 · Nhóm abcd
 
 > Charter này lớn dần qua 13 ngày. **Checkpoint 1 (Ngày 5)** chấm bốn mục: Vai trò (RACI Ngày 2), Glossary & catalog (Ngày 3), Lineage và chất lượng dữ liệu (Ngày 4), Phân loại, truy cập và vòng đời (Ngày 5). Chép ba mục đầu từ fork của các ngày trước. Các mục khác để nguyên dòng "Điền ở Ngày …".
 
@@ -51,19 +51,15 @@ Nguồn Ngày 3: [glossary](https://github.com/kite1143/K5-L3-Track5-DAY03-ABCXY
 
 ## Phân loại, truy cập và vòng đời
 
-Điền ở Ngày 5.
-
-> Thay dòng "Điền ở Ngày 5." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Bốn lớp dữ liệu của CaseCo và quy tắc xử lý tối thiểu của mỗi lớp (lưu, truyền, chia sẻ, dán vào công cụ AI): <...>
-> - Cách lớp nội bộ khớp với phân loại pháp lý (dữ liệu cá nhân cơ bản, nhạy cảm; dữ liệu quan trọng, cốt lõi): <...>
-> - Ai duyệt phân loại một trường mới, và trong bao lâu: <...>
-> - Mô hình truy cập (RBAC, ABAC hay kết hợp) và một ví dụ điều kiện ABAC: <link ngay-05/ma-tran-truy-cap.csv>
-> - Ai duyệt cấp quyền vào dữ liệu Hạn chế, và nhịp rà quyền: <...>
-> - Kỹ thuật bảo vệ cho từng lớp khi lưu, khi hiển thị, khi đưa sang phân tích: <...>
-> - Khóa token và khóa mã hóa do ai giữ, ở đâu: <...>
-> - Lịch lưu giữ, người ký lệnh xóa, cách lưu bằng chứng xóa, và ai được đặt hoặc gỡ lệnh giữ pháp lý: <link ngay-05/lich-luu-giu.csv>
-> - Một câu hỏi về căn cứ pháp lý đã gửi Pháp chế và đang chờ trả lời: <...>
+- **Quy tắc xử lý theo lớp.** Công khai được chia sẻ và dùng với AI công cộng sau khi duyệt công bố. Nội bộ lưu trên hệ thống công ty, truyền qua kênh xác thực, chia sẻ trong phạm vi công việc và chỉ dùng AI được phê duyệt. Mật phải mã hóa khi lưu và truyền, giới hạn theo nhu cầu công việc và chỉ chia sẻ qua kênh được phê duyệt. Hạn chế lưu trong vùng kiểm soát riêng, truyền có xác thực và nhật ký, chia sẻ theo phê duyệt từng trường hợp. Dữ liệu Mật và Hạn chế không đưa vào AI công cộng.
+- **Phân loại pháp lý.** Ghi riêng lớp nội bộ và loại dữ liệu cá nhân cơ bản hoặc nhạy cảm theo Điều 3 và 4 Nghị định 356/2025/NĐ-CP. Chọn lớp nội bộ theo tác hại khi lộ và bối cảnh xử lý. Việc xác định dữ liệu quan trọng hoặc cốt lõi cần đối chiếu tiêu chí theo Luật Dữ liệu 60/2024/QH15 và danh mục áp dụng. Xem [bảng phân loại](../../ngay-05/phan-loai-truong.csv).
+- **Duyệt trường mới.** Đề xuất Steward lập hồ sơ phân loại, owner nghiệp vụ duyệt trong năm ngày làm việc kể từ khi nhận đủ thông tin và tham vấn DPO với trường chứa dữ liệu cá nhân. Trong thời gian chờ duyệt, giới hạn truy cập theo mức rủi ro cao nhất dự kiến.
+- **Mô hình truy cập.** Kết hợp RBAC theo vai trò với ABAC theo mục đích, ticket và ca làm việc. Mặc định từ chối. Ví dụ, tổng đài xem số thật để gọi lại khách khi đang trong ca và có ticket hỗ trợ. Nguồn cấp giới hạn dữ liệu theo ticket được giao. Xem [ma trận](../../ngay-05/ma-tran-truy-cap.csv).
+- **Duyệt quyền Hạn chế.** Đề xuất owner nghiệp vụ phê duyệt theo mục đích và thời hạn, tham vấn DPO khi liên quan dữ liệu cá nhân. Custodian cấp quyền, tự hết hạn theo phê duyệt và rà hằng quý hoặc khi đổi vai trò.
+- **Kỹ thuật bảo vệ.** Công khai dùng bản đã duyệt ở mọi đầu ra. Nội bộ giới hạn truy cập kho và hiển thị cho vai trò được giao, ưu tiên số liệu tổng hợp cho phân tích. Mật mã hóa ở kho, che khi hiển thị và chỉ token hóa trường cần nối trong bản phân tích. Hạn chế mã hóa với khóa riêng, che mặc định, chỉ mở trường gốc theo nhiệm vụ được duyệt và dùng đầu ra tổng hợp cho phân tích khi đủ đáp ứng mục đích.
+- **Quản lý khóa.** Đề xuất Data Engineering giữ khóa token trong kho bí mật và quản lý khóa mã hóa riêng trong dịch vụ quản lý khóa. Người nhận bản phân tích chỉ nhận token. Phân quyền dùng khóa theo dịch vụ và ghi nhật ký thao tác.
+- **Lưu giữ và xóa.** Áp dụng [lịch lưu giữ](../../ngay-05/lich-luu-giu.csv) theo từng tập. Đề xuất owner nghiệp vụ ký lệnh xử lý, Data Engineering thực hiện và lưu biên bản trong kho kiểm toán giới hạn quyền. Trưởng ban Pháp chế đặt hoặc gỡ lệnh giữ bằng văn bản. Lệnh giữ còn hiệu lực chặn xử lý hết hạn.
+- **Câu hỏi dự kiến gửi Pháp chế.** CaseCo có phải giữ ảnh CCCD gốc sau khi duyệt hồ sơ tài xế hay có thể lưu kết quả xác minh? Nếu phải giữ ảnh, cần xác nhận thời hạn và mốc tính. Câu hỏi chưa gửi.
 
 ## Bảo vệ dữ liệu cá nhân
 
