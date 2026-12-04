@@ -20,15 +20,19 @@ Kết quả riêng sáu loại bắt buộc trên dev: 59 đúng, 0 báo nhầm,
 
 | Loại | Toán tử trong `chinh-sach-che.json` | Người nhận bản đã che | Vì sao chọn toán tử này |
 |---|---|---|---|
-| SDT | … | … | … |
-| CCCD | … | … | … |
-| STK | … | … | … |
-| THE | … | … | … |
-| HO_TEN | … | … | … |
+| SDT | `token` | Nhà khoa học dữ liệu | Giữ khóa nối theo khách ở dạng mã thay thế để phân tích chat và chuyến. |
+| CCCD | `thay:<CCCD>` | Nhà khoa học dữ liệu | Giữ ngữ cảnh hội thoại có nhắc đến căn cước và bỏ toàn bộ giá trị. |
+| STK | `thay:<STK>` | Nhà khoa học dữ liệu | Giữ ngữ cảnh trao đổi về tài khoản và bỏ số gốc. |
+| THE | `thay:<THE>` | Nhà khoa học dữ liệu | Giữ ngữ cảnh trao đổi về thẻ và bỏ cả số gốc lẫn các số cuối. |
+| HO_TEN | `thay:<HO_TEN>` (dự phòng) | Nhà khoa học dữ liệu | Giữ vị trí xuất hiện tên khi có phát hiện. Bộ nhận diện hiện tại chưa có loại này. |
+| EMAIL | `thay:<EMAIL>` | Nhà khoa học dữ liệu | Giữ ngữ cảnh liên hệ và bỏ cả địa chỉ email. |
+| BIEN_SO | `thay:<BIEN_SO>` | Nhà khoa học dữ liệu | Giữ ngữ cảnh trao đổi về xe và bỏ giá trị có thể liên kết với tài xế. |
+| DIA_CHI | `thay:<DIA_CHI>` (dự phòng) | Nhà khoa học dữ liệu | Giữ ngữ cảnh hội thoại có địa chỉ khi có phát hiện. Bộ nhận diện hiện tại chưa có loại này. |
 
-- Nhà khoa học dữ liệu cần nối chat với chuyến theo khách mà không thấy số điện thoại. Toán tử nào làm được, và vì sao `thay` không làm được: …
-- Ai giữ khóa `CASECO_KHOA_TOKEN` (không phải người nhận dữ liệu), và nhân viên tổng đài được thấy số thật trong trường hợp nào: …
-- Bản `ket-qua/chat_kiem_da_che.csv` có được dán vào trợ lý AI công cộng không? Trả lời theo lớp dữ liệu của bản đã che: …
+- **Nối theo khách.** Dùng `token` cho số điện thoại. Cùng số sau chuẩn hóa và cùng khóa sẽ cho cùng token ở cả nguồn chat và nguồn chuyến. `thay` gộp mọi số vào cùng một nhãn nên mất khóa nối. Chỉ token hóa trường cần nối vì token ổn định cũng cho phép liên kết bản ghi giữa các tập. Bản xuất của lab minh họa cơ chế bằng khóa tạm thời cho lần chạy.
+- **Giữ khóa và xem số thật.** Đề xuất Data Engineering giữ khóa trong kho bí mật và thực hiện token hóa cho các nguồn được phép nối. Nhà khoa học dữ liệu chỉ nhận token. Theo ma trận, tổng đài chỉ xem số thật để gọi lại đúng khách khi có ticket hỗ trợ và đang trong ca. Luồng cấp quyền giới hạn dữ liệu theo ticket được giao.
+- **Chia sẻ bản đã che.** Xử lý bản xuất ở lớp `MAT` trong phạm vi lab. Token vẫn liên kết được các bản ghi và phần chat tự do có thể còn thông tin bị bỏ sót, nên bản này không được dán vào trợ lý AI công cộng.
+- **Rà bản xuất.** Script xử lý 180 tin nhắn và thay thế cả 157 đoạn đã nhận diện, giữ nguyên mã tin, kênh và thời điểm. Rà nhanh 10 dòng đầu không thấy chuỗi dạng email hoặc dãy 9–16 số liền, nhưng có một dòng khớp từ ngữ liên quan tên hoặc địa chỉ. Rà toàn tệp cũng còn các chuỗi số liên tục cần phân biệt với mã nghiệp vụ hoặc dữ liệu cá nhân. Tập kiểm không có nhãn trong repo và `HO_TEN`, `DIA_CHI` chưa có bộ nhận diện, nên kết quả này chỉ xác nhận việc che các đoạn đã phát hiện.
 
 ## Chặng 3 · Ma trận truy cập trên 10 yêu cầu
 
