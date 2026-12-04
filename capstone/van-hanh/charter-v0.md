@@ -26,19 +26,15 @@ Nguồn Ngày 3: [glossary](https://github.com/kite1143/K5-L3-Track5-DAY03-ABCXY
 
 ## Lineage và chất lượng dữ liệu
 
-Điền ở Ngày 4 (chép từ fork Ngày 4).
-
-> Thay dòng "Điền ở Ngày 4." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Owner chương trình chất lượng dữ liệu (chức danh): <một chức danh, không phải đơn vị hay Data Engineering>
-> - CDE trọng yếu và số quy tắc của mỗi CDE: <từ capstone/chat-luong/quy-tac-cde.md>
-> - Mức sự cố 1/2/3 và SLA khoanh vùng: <từ capstone/chat-luong/sla.csv>
-> - Quy tắc nào chặn pipeline, quy tắc nào chỉ cảnh báo, và vì sao: <...>
-> - Lineage cột và thay đổi nguồn nguy hiểm nhất: <link capstone/chat-luong/lineage-cot.md>
-> - Hợp đồng với bên cung cấp: số ngày báo trước khi đổi kiểu hoặc đơn vị: <...>
-> - Chi phí một lỗi theo quy tắc 1-10-100 (phòng ngừa, sửa, để lọt): <một ví dụ của CaseCo>
-> - Kết quả do trợ lý AI nháp được duyệt thế nào (skill caseco-dq-rule, caseco-dq-incident): <...>
-> - Nhịp rà quy tắc và ngưỡng: <...>
+- **Owner chương trình chất lượng dữ liệu.** Charter Ngày 4 đề xuất Trưởng khối Vận hành điều phối chương trình. Trưởng khối Vận hành chịu trách nhiệm các CDE của nguồn chuyến đi, còn Trưởng khối Tài chính chịu trách nhiệm các CDE của nguồn thanh toán. [Bảng owner theo CDE](https://github.com/anhphongtrng/K5-L3-Track5-DAY04-2A202603629-TranNguyenAnhPhong-DataQuality/blob/f06f9b59989725495d4900e2e5807042d26c2142/capstone/skills/caseco-dq-rule/references/owners.md)
+- **CDE trọng yếu và số quy tắc.** Có 15 quy tắc cho 10 CDE. Nguồn chuyến đi có `gia_cuoc_vnd` (2), `trang_thai` (2), `tai_xe_id` (2), `kenh` (1), `ghi_nhan_luc` (1), `chuyen_id` (1) và `ket_thuc_luc` (2). Nguồn thanh toán có `don_vi` (1), `so_tien` (2) và `thoi_diem` (1). [Thẻ quy tắc](https://github.com/anhphongtrng/K5-L3-Track5-DAY04-2A202603629-TranNguyenAnhPhong-DataQuality/blob/f06f9b59989725495d4900e2e5807042d26c2142/capstone/chat-luong/quy-tac-cde.md) · [SQL kiểm tra](https://github.com/anhphongtrng/K5-L3-Track5-DAY04-2A202603629-TranNguyenAnhPhong-DataQuality/blob/f06f9b59989725495d4900e2e5807042d26c2142/capstone/chat-luong/dq_rules.sql)
+- **SLA khoanh vùng sự cố.** Tính từ lúc phát hiện, mức 1 có SLA 2 giờ, mức 2 là 8 giờ và mức 3 là 24 giờ. Steward đối chiếu bằng chứng và báo cho owner cùng các đầu mối theo bảng SLA. [Bảng SLA](https://github.com/anhphongtrng/K5-L3-Track5-DAY04-2A202603629-TranNguyenAnhPhong-DataQuality/blob/f06f9b59989725495d4900e2e5807042d26c2142/capstone/chat-luong/sla.csv)
+- **Hành động khi quy tắc trượt.** DQ-R08 và DQ-R15 chặn công bố lô doanh thu vì sai đơn vị hoặc số tiền làm sai phép tổng. DQ-R01, DQ-R09 và DQ-R10 cảnh báo để rà độ phủ cước, chênh lệch đối soát và độ trễ. Các quy tắc còn lại cách ly dòng hoặc nhóm khóa lỗi khỏi đầu ra bị ảnh hưởng. Trưởng khối Tài chính duyệt việc chặn hoặc phát hành lại báo cáo doanh thu. [Bảng SLA](https://github.com/anhphongtrng/K5-L3-Track5-DAY04-2A202603629-TranNguyenAnhPhong-DataQuality/blob/f06f9b59989725495d4900e2e5807042d26c2142/capstone/chat-luong/sla.csv)
+- **Lineage cột và rủi ro khi đổi nguồn.** `thanh_toan.so_tien` đi qua `stg_thanh_toan.so_tien` rồi được cộng vào `doanh_thu_theo_kenh.doanh_thu_vnd`. Nếu nguồn chuyển từ đồng sang nghìn đồng mà vẫn dùng số nguyên, phép tổng sẽ cộng nguyên trị số. Nhật ký DQ-1 ghi nhận khoản minh họa 160.000 VND chỉ đóng góp 160 VND, chênh 159.840 VND. Cần báo Trưởng khối Tài chính, steward dữ liệu doanh thu, Trưởng Data Engineering và Giám đốc Kinh doanh. [Lineage và phân tích tác động](https://github.com/anhphongtrng/K5-L3-Track5-DAY04-2A202603629-TranNguyenAnhPhong-DataQuality/blob/f06f9b59989725495d4900e2e5807042d26c2142/capstone/chat-luong/lineage-cot.md) · [Nhật ký sự cố DQ-1](https://github.com/anhphongtrng/K5-L3-Track5-DAY04-2A202603629-TranNguyenAnhPhong-DataQuality/blob/f06f9b59989725495d4900e2e5807042d26c2142/ngay-04/nhat-ky-su-co.md)
+- **Hợp đồng với bên cung cấp.** Bên cung cấp báo trước 14 ngày khi đổi kiểu hoặc đơn vị, kèm ngày áp dụng và dữ liệu mẫu để đối soát. Mốc này lấy từ hợp đồng chuyến đi và được đề xuất áp dụng cho nguồn thanh toán. Owner nguồn duyệt thay đổi trước khi triển khai. [Hợp đồng chất lượng](https://github.com/anhphongtrng/K5-L3-Track5-DAY04-2A202603629-TranNguyenAnhPhong-DataQuality/blob/f06f9b59989725495d4900e2e5807042d26c2142/capstone/chat-luong/hop-dong-chat-luong.md)
+- **Chi phí lỗi theo quy tắc 1-10-100.** Với một lô lẫn đơn vị tiền, ước tính minh họa là 0,5 giờ công để kiểm ở nguồn, 5 giờ công để đối soát và chạy lại lô đã nạp, hoặc 50 giờ công để lập lại báo cáo và rà các quyết định đã dùng số liệu sai.
+- **Duyệt bản nháp từ trợ lý AI.** Với `caseco-dq-rule`, steward đối chiếu nguồn, chạy SQL trên dữ liệu kiểm và trình owner duyệt ngưỡng, mức độ và hành động. Với `caseco-dq-incident`, steward kiểm từng nhận định theo dữ kiện, ghi phần còn thiếu bằng chứng và trình owner xác nhận cách xử lý. [Thẻ quy tắc](https://github.com/anhphongtrng/K5-L3-Track5-DAY04-2A202603629-TranNguyenAnhPhong-DataQuality/blob/f06f9b59989725495d4900e2e5807042d26c2142/capstone/chat-luong/quy-tac-cde.md) · [Nhật ký sự cố DQ-1](https://github.com/anhphongtrng/K5-L3-Track5-DAY04-2A202603629-TranNguyenAnhPhong-DataQuality/blob/f06f9b59989725495d4900e2e5807042d26c2142/ngay-04/nhat-ky-su-co.md)
+- **Nhịp rà quy tắc và ngưỡng.** Charter Ngày 4 đề xuất steward rà hàng tháng và sau khi nguồn thay đổi hoặc có sự cố mức 1. Steward xem độ phủ, báo động giả và tác động hạ nguồn. Owner duyệt ngưỡng rồi cập nhật đồng bộ thẻ quy tắc, SQL, SLA và hợp đồng.
 
 ## Phân loại, truy cập và vòng đời
 
