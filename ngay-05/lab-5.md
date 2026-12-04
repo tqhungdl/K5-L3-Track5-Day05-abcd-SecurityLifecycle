@@ -32,18 +32,19 @@
 
 | Yêu cầu | Kết quả máy in | Nhóm có đồng ý không | Nếu không, nhóm sửa gì trong ma trận |
 |---|---|---|---|
-| Y01 | … | … | … |
-| Y02 | … | … | … |
-| Y03 | … | … | … |
-| Y04 | … | … | … |
-| Y05 | … | … | … |
-| Y06 | … | … | … |
-| Y07 | … | … | … |
-| Y08 | … | … | … |
-| Y09 | … | … | … |
-| Y10 | … | … | … |
+| Y01 | CẤP — họ tên và số điện thoại ở dạng `DAY_DU` | Đồng ý. Tổng đài cần xác định và gọi lại đúng khách khi có ticket và đang trong ca. | — |
+| Y02 | TỪ CHỐI — số CCCD của tài xế | Đồng ý. Gọi lại khách không cần số CCCD của tài xế. | — |
+| Y03 | CẤP MỘT PHẦN — giá cước ở dạng `TONG_HOP`, từ chối kinh độ điểm đón | Đồng ý. Chỉ cấp số liệu giá gộp. Nếu bài toán cần thông tin địa lý, đánh giá nhu cầu dùng vùng đã tổng hợp. | — |
+| Y04 | CẤP MỘT PHẦN — số điện thoại ở dạng `TOKEN`, từ chối lịch sử chuyến | Đồng ý. Token hỗ trợ nối theo khách khi cả hai nguồn có khóa nối tương thích. Yêu cầu này chưa có đầu ra lịch sử chuyến phù hợp để thực hiện phép nối. | — |
+| Y05 | TỪ CHỐI — email và trường đồng ý tiếp thị | Đồng ý. Quy trình gửi chiến dịch kiểm tra trạng thái đồng ý và gửi tới danh sách đủ điều kiện. Marketing không cần quyền đọc trực tiếp hai cột nguồn. | — |
+| Y06 | TỪ CHỐI — kinh độ điểm đón | Đồng ý. Gửi khuyến mãi không cần vị trí chính xác của từng chuyến. | — |
+| Y07 | CẤP — ảnh và số CCCD ở dạng `DAY_DU` | Đồng ý với quyền trên hai trường phục vụ đối chiếu hồ sơ, khi có ticket và đang trong ca. | — |
+| Y08 | TỪ CHỐI — khai báo sức khỏe | Đồng ý. Xếp ca chỉ cần trạng thái đủ điều kiện đã được xác nhận. Yêu cầu còn thiếu ticket và nằm ngoài ca. | — |
+| Y09 | TỪ CHỐI — nội dung chat | Đồng ý. Yêu cầu nằm ngoài ca. Tra cứu khiếu nại cần qua bản chat đã che trong luồng hỗ trợ. | — |
+| Y10 | CẤP — doanh thu theo kênh tuần ở dạng `TONG_HOP` | Đồng ý. Số liệu gộp theo kênh và tuần đủ cho phân tích theo kênh. | — |
 
-- Một chỗ cần tách nhiệm vụ (segregation of duties) trong CaseCo: …
+- **Tách nhiệm vụ:** Nhân viên vận hành đối chiếu ảnh và số CCCD trong hồ sơ được giao. Người phê duyệt quyền truy cập hồ sơ là người khác với nhân viên thực hiện đối chiếu.
+- **Phạm vi theo trường:** Script tra theo vai trò và lớp. Luồng gọi lại khách cần giới hạn `DAY_DU` ở họ tên và số điện thoại của khách trên ticket. Luồng duyệt hồ sơ cần giới hạn `DAY_DU` ở ảnh và số CCCD của hồ sơ được giao. Hai giới hạn này cần được áp dụng ở nguồn cấp dữ liệu.
 
 ## Chặng 4 · Lịch lưu giữ
 
