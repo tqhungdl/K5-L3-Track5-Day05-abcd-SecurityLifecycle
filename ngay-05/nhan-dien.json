@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Bộ nhận diện khởi đầu: chỉ có EMAIL và SDT dạng đơn giản. Nhóm sửa SDT và thêm CCCD, BIEN_SO, STK, THE, HO_TEN, DIA_CHI. Mỗi bộ: loai, mau (danh sách regex Python), diem (0–1), ngu_canh (từ đứng trước làm tăng điểm), loai_tru (từ đứng trước làm giảm điểm), kiem_tra (luhn | ma_tinh_cccd | bỏ trống). Ghi nguồn của mỗi bộ vào ngay-05/lab-5.md.",
+  "_ghi_chu": "Sáu loại bắt buộc trong Lab 5. Kết quả và nguồn mẫu ghi ở Chặng 1 của lab-5.md.",
   "nguong": 0.5,
   "nhan_dien": [
     {
@@ -11,10 +11,44 @@
     },
     {
       "loai": "SDT",
-      "mau": ["\\b0\\d{9}\\b"],
+      "mau": [
+        "(?<![\\w+])0[35789]\\d{2}[ .-]?\\d{3}[ .-]?\\d{3}(?!\\w)",
+        "(?<!\\w)\\+84[ .-]?[35789]\\d(?:[ .-]?\\d{3}[ .-]?\\d{4}|\\d[ .-]?\\d{3}[ .-]?\\d{3})(?!\\w)"
+      ],
       "diem": 0.6,
       "ngu_canh": ["số điện thoại", "sđt", "gọi", "liên hệ"],
+      "loai_tru": ["hotline", "mã giao dịch", "đơn khiếu nại"]
+    },
+    {
+      "loai": "CCCD",
+      "mau": ["(?<!\\w)\\d{12}(?!\\w)"],
+      "diem": 0.6,
+      "ngu_canh": ["cccd", "căn cước", "số định danh"],
+      "loai_tru": ["đơn khiếu nại", "mã hồ sơ", "mã giao dịch"],
+      "kiem_tra": "ma_tinh_cccd"
+    },
+    {
+      "loai": "BIEN_SO",
+      "mau": ["(?i)(?<!\\w)\\d{2}[A-Z]{1,2}\\d?[ -]\\d{3}[. ]?\\d{2}(?!\\w)"],
+      "diem": 0.8,
+      "ngu_canh": ["biển số", "trên xe"],
       "loai_tru": []
+    },
+    {
+      "loai": "STK",
+      "mau": ["(?<!\\w)\\d{9,14}(?!\\w)"],
+      "diem": 0.2,
+      "ngu_canh": ["stk", "tài khoản"],
+      "them_khi_co_ngu_canh": 0.65,
+      "loai_tru": ["mã giao dịch", "đơn khiếu nại"]
+    },
+    {
+      "loai": "THE",
+      "mau": ["(?<![\\w.])\\d{4}(?:[ -]?\\d{4}){3}(?!\\w)"],
+      "diem": 0.6,
+      "ngu_canh": ["thẻ", "visa", "mastercard"],
+      "loai_tru": ["mã giao dịch", "đơn khiếu nại"],
+      "kiem_tra": "luhn"
     }
   ]
 }

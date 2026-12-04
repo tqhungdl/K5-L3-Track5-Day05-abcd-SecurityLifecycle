@@ -7,12 +7,14 @@
 
 | Lần chạy | Bộ nhận diện đã có | Precision | Recall | F1 | Báo nhầm đáng chú ý nhất |
 |---|---|---:|---:|---:|---|
-| Khởi đầu | EMAIL, SDT đơn giản | … | … | … | … |
-| Sau khi sửa | … | … | … | … | … |
+| Khởi đầu | EMAIL, SDT đơn giản | 1.00 | 0.14 | 0.25 | 0 báo nhầm |
+| Sau khi sửa | EMAIL, SDT, CCCD, BIEN_SO, STK, THE | 1.00 | 0.70 | 0.83 | 0 báo nhầm |
 
-- Bộ nhận diện nào khó nhất, vì sao: …
-- Một báo nhầm nhóm cố ý chấp nhận (và vì sao chấp nhận được): …
-- Nguồn của các mẫu regex (`Nhóm` hoặc tên công cụ AI và phần nhóm sửa): …
+- Bộ nhận diện khó nhất là STK vì độ dài có thể trùng với số điện thoại, CCCD hoặc mã nội bộ. Mẫu STK chỉ qua ngưỡng khi có ngữ cảnh tài khoản. Với SDT, cần thử cả cách viết liền, có dấu phân cách và dạng quốc tế `+84`.
+- Báo nhầm đề xuất chấp nhận: trong câu thử giả lập “Tài khoản có mã nội bộ 111111111 để đối soát”, script gắn nhãn STK cho mã nội bộ. Che nhầm mã này có thể chấp nhận nếu người nhận bản đã che không cần đối soát theo mã. Nhóm cần xác nhận theo người nhận cụ thể. Lần chạy chính thức trên dev có 0 báo nhầm.
+- Tài liệu tham khảo: mẫu EMAIL có sẵn của đề và [Handout 13](../docs/handouts/13-huong-dan-lab-5.md). Sau lần thử đầu, mẫu SDT được bổ sung cách chia nhóm chữ số ở dạng `+84` rồi kiểm lại trên tập dev.
+
+Kết quả riêng sáu loại bắt buộc trên dev: 59 đúng, 0 báo nhầm, 0 bỏ sót. Dòng Tổng của script còn tính 20 nhãn HO_TEN và 5 nhãn DIA_CHI thuộc phần tùy chọn.
 
 ## Chặng 2 · Che theo người nhận
 

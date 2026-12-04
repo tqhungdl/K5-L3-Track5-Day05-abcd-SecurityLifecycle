@@ -12,13 +12,17 @@
 
 ## Glossary & catalog
 
-- Ai sở hữu chương trình catalog (chức danh): …
-- Baseline độ phủ "đủ cả ba" (owner, mô tả đã duyệt, dữ liệu cá nhân) trên các dòng catalog, ngày đo (lấy từ `python3 -m labkit`): …
-- Mục tiêu sau 90 ngày (số, hạn và một chỉ số chất lượng đi kèm): …
-- Quy tắc mô tả do AI viết: …
-- Luồng duyệt thuật ngữ (ai đề xuất, ai duyệt, trạng thái nào): …
-- Nhịp rà lại catalog và glossary: …
-- Chỉ số này có thể bị "làm đẹp" thế nào, và nhóm chặn bằng cách nào: …
+Mục này tổng hợp glossary, catalog và Charter của fork Ngày 3. Chức danh điều phối, mục tiêu và luồng duyệt dưới đây là đề xuất từ Ngày 3, chờ nhóm xác nhận và đối chiếu RACI Ngày 2.
+
+- **Owner chương trình catalog.** Ngày 3 đề xuất Chủ tịch Hội đồng Dữ liệu phụ trách chương trình. Steward quản lý nội dung hằng ngày, Data Engineering vận hành công cụ. Trong catalog, mỗi bộ dữ liệu có chức danh owner nghiệp vụ riêng.
+- **Độ phủ ban đầu.** Kết quả labkit Ngày 3 ngày 02/12/2026 ghi 0/11 bộ có owner, 0/11 có mô tả đã duyệt và 3/11 có đánh dấu dữ liệu cá nhân. Số bộ đủ cả ba tiêu chí là 0/11 (0%).
+- **Mục tiêu 90 ngày.** Bản Ngày 3 đề xuất đạt 11/11 bộ đủ cả ba tiêu chí trước ngày 02/03/2027. Chỉ số chất lượng đi kèm là 0 mô tả sai đơn vị, kỳ báo cáo hoặc nguồn trong lượt rà soát 11 bộ.
+- **Duyệt mô tả catalog.** Đánh dấu mô tả nháp là chưa duyệt và chỉ tính vào độ phủ sau khi được xác nhận. Steward đối chiếu schema, SQL và ngoại lệ. Owner xác nhận và lưu bằng chứng duyệt.
+- **Luồng duyệt thuật ngữ.** Steward đề xuất và lấy ý kiến owner cùng người dùng dữ liệu. Theo đề xuất Ngày 3, thuật ngữ dùng trong một khối do trưởng khối duyệt, thuật ngữ dùng qua nhiều khối do Chủ tịch Hội đồng Dữ liệu duyệt. Trạng thái đi từ nháp, chờ duyệt, đã duyệt đến ngừng dùng. Mỗi định nghĩa ghi rõ sự kiện, khoảng thời gian và nguồn. Ví dụ, định nghĩa nháp “Chuyến hoàn thành” lấy chuyến có trạng thái `hoan_thanh` từ `chuyen_di` và xếp tuần theo `ket_thuc_luc` theo giờ Việt Nam.
+- **Nhịp rà soát.** Rà hằng tuần trong lab, sau đó mỗi tháng. Rà thêm khi schema, đơn vị, logic SQL hoặc owner thay đổi.
+- **Kiểm soát cách đo.** Giữ cả 11 bộ trong mẫu số. Chỉ tính mô tả đã đối chiếu nguồn và có bằng chứng duyệt. Theo dõi riêng số bản nháp và số mô tả sai để tránh tăng độ phủ bằng cách điền cho đủ ô.
+
+Nguồn Ngày 3: [glossary](https://github.com/kite1143/K5-L3-Track5-DAY03-ABCXYZ-MetadataCatalog/blob/main/capstone/thuat-ngu.md), [catalog](https://github.com/kite1143/K5-L3-Track5-DAY03-ABCXYZ-MetadataCatalog/blob/main/capstone/catalog/README.md) và [Charter](https://github.com/kite1143/K5-L3-Track5-DAY03-ABCXYZ-MetadataCatalog/blob/main/capstone/van-hanh/charter-v0.md).
 
 ## Lineage và chất lượng dữ liệu
 
