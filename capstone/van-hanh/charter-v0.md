@@ -8,7 +8,20 @@
 
 ## Vai trò
 
-Điền ở Ngày 5: chép bảng RACI nhóm làm ở Ngày 2 vào đây (bắt buộc cho Checkpoint 1). Ngày 12 rà lại.
+Nguồn: `ngay-02/lab-hoi-dong.md` trên nhánh `ngay-02-nhom-7` của repo Ngày 2. R người làm · A người ký, đúng một mỗi dòng · C hỏi ý kiến trước · I báo sau.
+
+| Quyết định | TGĐ | CT HĐ | TK VH | TK TC | MKT | Steward | DPO | DE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Đổi hệ số cước theo tuyến |  | I | A | C |  | R |  | C |
+| Đổi đơn vị tiền hoặc cách tổng hợp doanh thu theo kênh |  | I |  | A | C | R |  | C |
+| Dùng số điện thoại hành khách cho SMS khuyến mãi |  | I | A |  | C | R | C | R |
+| Chia sẻ dữ liệu chuyến đi cho đối tác bên ngoài | I | A | C |  | C | R | C | I |
+| Mua công cụ catalog 2 tỷ đồng mỗi năm | A | R | C | C |  |  |  | C |
+
+TGĐ Tổng giám đốc · CT HĐ Chủ tịch hội đồng dữ liệu · TK VH Trưởng khối Vận hành · TK TC Trưởng khối Tài chính · MKT Trưởng Marketing · Steward steward của mảng · DPO nhân sự bảo vệ dữ liệu cá nhân · DE Trưởng Data Engineering (custodian, không làm A).
+
+- Owner dữ liệu chuyến đi, hành khách và tài xế: Trưởng khối Vận hành. Owner dữ liệu thanh toán và doanh thu: Trưởng khối Tài chính. Owner trường đồng ý tiếp thị: Trưởng Marketing. Các owner này dùng thống nhất ở `ngay-05/phan-loai-truong.csv`.
+- Ngày 12 rà lại bảng này.
 
 ## Glossary & catalog
 
