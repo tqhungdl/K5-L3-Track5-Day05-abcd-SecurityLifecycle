@@ -1,21 +1,21 @@
 bang,cot,lop,dlcn,can_cu,owner
-hanh_khach,ho_ten,,,,
-hanh_khach,so_dien_thoai,,,,
-hanh_khach,email,,,,
-hanh_khach,ngay_sinh,,,,
-hanh_khach,dong_y_tiep_thi,,,,
-chuyen_di,diem_don_vi_do_kinh_do,,,,
-chuyen_di,lich_su_chuyen,,,,
-chuyen_di,gia_cuoc_vnd,,,,
-thanh_toan,so_the_token,,,,
-thanh_toan,so_the_4_so_cuoi,,,,
-tai_xe,so_cccd,,,,
-tai_xe,anh_cccd,,,,
-tai_xe,anh_khuon_mat,,,,
-tai_xe,bien_so_xe,,,,
-tai_xe,so_tai_khoan_ngan_hang,,,,
-tai_xe,khai_bao_suc_khoe,,,,
-tai_xe,diem_danh_gia,,,,
-ho_tro,noi_dung_chat,,,,
-bao_cao,doanh_thu_theo_kenh_tuan,,,,
-cong_ty,bang_gia_cong_bo,,,,
+hanh_khach,ho_ten,MAT,co_ban,NĐ 356/2025/NĐ-CP Điều 3 (DLCN cơ bản): họ tên,Trưởng khối Vận hành
+hanh_khach,so_dien_thoai,MAT,co_ban,NĐ 356/2025/NĐ-CP Điều 3 (DLCN cơ bản): thông tin liên lạc,Trưởng khối Vận hành
+hanh_khach,email,MAT,co_ban,NĐ 356/2025/NĐ-CP Điều 3 (DLCN cơ bản): thông tin liên lạc,Trưởng khối Vận hành
+hanh_khach,ngay_sinh,MAT,co_ban,NĐ 356/2025/NĐ-CP Điều 3 (DLCN cơ bản): ngày sinh,Trưởng khối Vận hành
+hanh_khach,dong_y_tiep_thi,MAT,co_ban,NĐ 356/2025/NĐ-CP Điều 3 (DLCN cơ bản): gắn với khách định danh; là bằng chứng đồng ý phải lưu để kiểm chứng (Luật BVDLCN 91/2025/QH15),Trưởng Marketing
+chuyen_di,diem_don_vi_do_kinh_do,HAN_CHE,nhay_cam,NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm h: vị trí cá nhân xác định qua dịch vụ định vị,Trưởng khối Vận hành
+chuyen_di,lich_su_chuyen,HAN_CHE,nhay_cam,NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm h và l: chuỗi vị trí và dữ liệu theo dõi hành vi sử dụng dịch vụ trên không gian mạng,Trưởng khối Vận hành
+chuyen_di,gia_cuoc_vnd,NOI_BO,khong,,Trưởng khối Vận hành
+thanh_toan,so_the_token,MAT,nhay_cam,NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm k: thông tin thẻ ngân hàng; đã giả danh bằng token của cổng thanh toán nên xếp MAT thay vì HAN_CHE,Trưởng khối Tài chính
+thanh_toan,so_the_4_so_cuoi,MAT,co_ban,NĐ 356/2025/NĐ-CP Điều 3 (DLCN cơ bản): một phần số thẻ không đủ để giao dịch; vẫn gắn với khách định danh,Trưởng khối Tài chính
+tai_xe,so_cccd,HAN_CHE,co_ban,NĐ 356/2025/NĐ-CP Điều 3 (DLCN cơ bản): số định danh cá nhân; xếp HAN_CHE vì lộ ra gây hại lớn (giả mạo danh tính),Trưởng khối Vận hành
+tai_xe,anh_cccd,HAN_CHE,nhay_cam,NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm i: hình ảnh thẻ căn cước (eKYC),Trưởng khối Vận hành
+tai_xe,anh_khuon_mat,HAN_CHE,nhay_cam,NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm đ: dữ liệu sinh trắc học dùng xác thực khi đăng nhập,Trưởng khối Vận hành
+tai_xe,bien_so_xe,NOI_BO,co_ban,NĐ 356/2025/NĐ-CP Điều 3 (DLCN cơ bản): gắn trực tiếp với tài xế định danh; hành khách vẫn thấy khi đặt chuyến nên NOI_BO,Trưởng khối Vận hành
+tai_xe,so_tai_khoan_ngan_hang,HAN_CHE,nhay_cam,NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm k: thông tin tài khoản ngân hàng,Trưởng khối Vận hành
+tai_xe,khai_bao_suc_khoe,HAN_CHE,nhay_cam,NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm d: tình trạng sức khỏe,Trưởng khối Vận hành
+tai_xe,diem_danh_gia,NOI_BO,co_ban,NĐ 356/2025/NĐ-CP Điều 3 (DLCN cơ bản): đánh giá gắn với tài xế định danh,Trưởng khối Vận hành
+ho_tro,noi_dung_chat,MAT,co_ban,"NĐ 356/2025/NĐ-CP Điều 3 (DLCN cơ bản): chứa tên, SĐT, địa chỉ; có thể lẫn dữ liệu nhạy cảm nên phải quét và che trước khi chia sẻ",Trưởng khối Vận hành
+bao_cao,doanh_thu_theo_kenh_tuan,NOI_BO,khong,,Trưởng khối Tài chính
+cong_ty,bang_gia_cong_bo,CONG_KHAI,khong,,Trưởng khối Vận hành
